@@ -1,12 +1,25 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -O2
-OBJ = main.o stat.o choix_utilisateur.o
 
-crashTech: $(OBJ)
-	$(CC) $(CFLAGS) -o crashTech $(OBJ)
+CFLAGS = -Wall -Wextra -Werror -I.
 
-%.o: %.c projet.h
-	$(CC) $(CFLAGS) -c $< -o $@
+AGE = age
+CRASH = crash
+YEAR = year
+
+NAME = crashTech
+
+SRC = $(wildcard Age_data/*.c) \
+      $(wildcard Crash_data/*.c) \
+      $(wildcard Year_data/*.c)
+
+all: $(NAME) 
+
+$(NAME): $(SRC) projet.h
+	$(CC) $(CFLAGS) $(SRC) -o $(NAME)
+
+
 
 clean:
-	rm -f $(OBJ) crashTech
+	rm -f $(NAME) 
+
+re: clean all
