@@ -1,19 +1,22 @@
-CC      = gcc
-CFLAGS  = -Wall -Wextra -Werror -I.
-TARGET  = crashTech
-SRC     = main.c charger_stats.c choix_utilisateur.c afficher_stats.c afficher_ligne.c \
-          saisie.c liste_age.c charger_ages.c parametre_menu.c choix_age.c afficher_ages.c
-OBJ     = $(SRC:.c=.o)
+CC = gcc
 
-all: $(TARGET)
+CFLAGS = -Wall -Wextra -Werror -I.
 
-$(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
+NAME = crashTech
 
-%.o: %.c projet.h
-	$(CC) $(CFLAGS) -c $< -o $@
+SRC = main.c \
+      $(wildcard Age_data/*.c) \
+      $(wildcard Crash_data/*.c) \
+      $(wildcard Year_data/*.c)
+
+all: $(NAME)
+
+$(NAME): $(SRC) projet.h
+	$(CC) $(CFLAGS) $(SRC) -o $(NAME)
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f $(NAME)
 
-.PHONY: all clean
+re: clean all
+
+.PHONY: all clean re
